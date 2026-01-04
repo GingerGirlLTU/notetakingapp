@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заметки</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Screen: Categories -->
+    <div id="main-screen" class="screen active">
+        <div class="container">
+            <h1 class="title">Заметки</h1>
+            <div id="categories-grid" class="categories-grid">
+                <!-- Categories will be added here dynamically -->
+            </div>
+            <button id="add-category-btn" class="add-category-btn">
+                <div class="bubble add-bubble">
+                    <span class="plus-icon">+</span>
+                </div>
+                <span class="bubble-label">Новая</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Category Notes Screen -->
+    <div id="category-screen" class="screen">
+        <div class="container">
+            <div class="header">
+                <button id="back-btn" class="back-btn">←</button>
+                <h1 id="category-title" class="title"></h1>
+                <button id="add-note-btn" class="add-btn">+</button>
+            </div>
+            <div id="notes-list" class="notes-list">
+                <!-- Notes will be added here dynamically -->
+            </div>
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <div class="empty-icon">📝</div>
+                <p>Нет заметок</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Editor Screen -->
+    <div id="editor-screen" class="screen">
+        <div class="container">
+            <div class="header">
+                <button id="editor-back-btn" class="back-btn">←</button>
+                <h2 class="title">Заметка</h2>
+                <button id="save-note-btn" class="save-btn">Готово</button>
+            </div>
+            <textarea id="note-editor" class="note-editor" placeholder="Начните писать..."></textarea>
+        </div>
+    </div>
+
+    <!-- Add Category Modal -->
+    <div id="add-category-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Новая категория</h2>
+                <button id="close-modal-btn" class="close-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <label>
+                    <span>Название</span>
+                    <input type="text" id="category-name-input" placeholder="Введите название">
+                </label>
+                <label>
+                    <span>Цвет</span>
+                    <div id="color-picker" class="color-picker">
+                        <!-- Colors will be added here -->
+                    </div>
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-btn" class="btn-secondary">Отмена</button>
+                <button id="save-category-btn" class="btn-primary">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
